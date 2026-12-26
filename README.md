@@ -1,30 +1,35 @@
-# wt_mini
-shopping website.
+# Shopping Website
 
-Getting started
-To get started with the shopping website, you will need to clone the repository and install the dependencies:
+A minimal storefront: an Express server exposes a product API, and a vanilla JavaScript page renders the products and a shopping cart with a running total.
 
-git clone https://github.com/your-username/shopping-website.git
+## Tech stack
+
+Node.js, Express, HTML/CSS/JavaScript, with an optional MongoDB data module
+
+## Getting started
+
+```bash
+git clone https://github.com/yashp1811/shopping-website.git
 cd shopping-website
 npm install
-Once the dependencies are installed, you can start the server by running the following command:
-
-node index.js
-The server will start on port 3000. You can then access the shopping website at http://localhost:3000.
-
-Usage
-To use the shopping website, you can add products to your cart by clicking the "Add to Cart" button. Once you have added all the products you want to purchase, you can click the "Checkout" button to complete your order.
-
-Development
-If you are developing on the shopping website, you can use the following commands to start and stop the server:
-
 npm start
-npm stop
-You can also use the following command to watch for changes to the code and restart the server automatically:
+```
 
-npm run dev
-Deployment
-To deploy the shopping website, you can use a hosting service such as Heroku or Netlify.
+Open <http://localhost:3000>. Set `PORT` to use a different port.
 
-Contributing
-If you would like to contribute to the shopping website, please feel free to open a pull request.
+## Project structure
+
+```
+frontend/      Page, styles and cart logic
+server.js      Static file server and GET /api/products
+mongodb.js     MongoDB helpers for listing and inserting products
+```
+
+## Current scope
+
+- Products come from a sample list in `server.js`. The helpers in `mongodb.js` are not connected to the API yet.
+- The cart lives in the page, so it resets on refresh. There is no checkout.
+
+## License
+
+[MIT](LICENSE)
